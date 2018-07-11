@@ -392,3 +392,9 @@ UPDATE EarBga5km_levels_points SET wgs84_line_segmt = GeomFromEWKB(wgs84_line_se
 SELECT RecoverGeometryColumn( 'EarBga5km_levels_points', 'wgs84_line_segmt', 4326, 'LINESTRING', 'XYZM');
 
 /* And we _should_ have a good levels_points table in spatialite now... */
+
+20. A proximity query to set the "surveyed" field in a "planned" point database if a point is within 100m of a "as surveyed" table.
+UPDATE cornell_grav."CornellDeformedGravStationsWithOwner" AS gp 
+SET surveyed = TRUE 
+FROM cornell_grav."GravSurvey_2018-07-09" AS sp
+WHERE ST_DWithin(ST_Transform(sp.geom,32618), gp.geom, 100.0) 
