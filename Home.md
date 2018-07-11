@@ -394,6 +394,7 @@ SELECT RecoverGeometryColumn( 'EarBga5km_levels_points', 'wgs84_line_segmt', 432
 /* And we _should_ have a good levels_points table in spatialite now... */
 
 20. A proximity query to set the "surveyed" field in a "planned" point database if a point is within 100m of a "as surveyed" table.
+
 UPDATE cornell_grav."CornellDeformedGravStationsWithOwner" AS gp 
 SET surveyed = TRUE 
 FROM cornell_grav."GravSurvey_2018-07-09" AS sp
