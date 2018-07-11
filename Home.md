@@ -395,7 +395,7 @@ SELECT RecoverGeometryColumn( 'EarBga5km_levels_points', 'wgs84_line_segmt', 432
 
 20. A proximity query to set the "surveyed" field in a "planned" point database if a point is within 100m of a "as surveyed" table.
 
-   1. UPDATE cornell_grav."CornellDeformedGravStationsWithOwner" AS gp 
-      SET surveyed = TRUE 
-      FROM cornell_grav."GravSurvey_2018-07-09" AS sp
-      WHERE ST_DWithin(ST_Transform(sp.geom,32618), gp.geom, 100.0) 
+   UPDATE cornell_grav."CornellDeformedGravStationsWithOwner" AS gp 
+   SET surveyed = TRUE 
+   FROM cornell_grav."GravSurvey_2018-07-09" AS sp
+   WHERE ST_DWithin(ST_Transform(sp.geom,32618), gp.geom, 100.0) 
