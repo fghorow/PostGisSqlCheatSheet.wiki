@@ -399,3 +399,8 @@ SELECT RecoverGeometryColumn( 'EarBga5km_levels_points', 'wgs84_line_segmt', 432
    SET surveyed = TRUE 
    FROM cornell_grav."GravSurvey_2018-07-09" AS sp
    WHERE ST_DWithin(ST_Transform(sp.geom,32618), gp.geom, 100.0) 
+
+
+21. Add a GeoTIFF raster to a PostGIS database to enable spatial queries of the values (the -t option tiles for performance):
+
+    raster2pgsql -t 200x200 -I -C -s 26918 ./tc_dem_clipped.tif cornell_grav.tc_dem_clipped | psql -d frank
