@@ -404,3 +404,8 @@ SELECT RecoverGeometryColumn( 'EarBga5km_levels_points', 'wgs84_line_segmt', 432
 21. Add a GeoTIFF raster to a PostGIS database to enable spatial queries of the values (the -t option tiles for performance):
 
     raster2pgsql -t 200x200 -I -C -s 26918 ./tc_dem_clipped.tif cornell_grav.tc_dem_clipped | psql -d frank
+
+22. Read raster DEM value (in feet, but converted to meters) at locations of survey points:
+    SELECT id, (ST_Value(rt.rast, 1, pt.geom)*0.0254*12) as RasterValue
+FROM cornell_grav.tc_dem_clipped_wgs84 AS rt,  cornell_grav."GravSurvey_2018-07-16-18-38-38" AS pt
+WHERE ST_Intersects(pt.geom, rt.rast)
