@@ -409,3 +409,13 @@ SELECT RecoverGeometryColumn( 'EarBga5km_levels_points', 'wgs84_line_segmt', 432
     SELECT id, (ST_Value(rt.rast, 1, pt.geom) \* 0.0254 \* 12) as RasterValue
 FROM cornell_grav.tc_dem_clipped_wgs84 AS rt,  cornell_grav."GravSurvey_2018-07-16-18-38-38" AS pt
 WHERE ST_Intersects(pt.geom, rt.rast)
+
+23. Find duplicate rows in a table, fast:
+    select * from (
+      SELECT id,
+      ROW_NUMBER() OVER(PARTITION BY column1, column2 ORDER BY id asc) AS Row
+      FROM tbl
+    ) dups
+    where 
+    dups.Row > 1
+
