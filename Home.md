@@ -419,3 +419,6 @@ WHERE ST_Intersects(pt.geom, rt.rast)
     where 
     dups.Row > 1
 
+24. Set a timestamp field from the string in the record:
+    UPDATE cornell_grav."GravSurvey_2018-07-20-17-02-01" AS surv
+    SET timestamp = to_timestamp(surv.created,'yyyy-mm-dd-hh24-mi-ss EDT')
