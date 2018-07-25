@@ -422,3 +422,8 @@ WHERE ST_Intersects(pt.geom, rt.rast)
 24. Set a timestamp field from the string in the record:
     UPDATE cornell_grav."GravSurvey_2018-07-20-17-02-01" AS surv
     SET timestamp = to_timestamp(surv.created,'yyyy-mm-dd-hh24-mi-ss EDT')
+
+25. And here's the equivalent for updating the GravityMeasurements table from data off the CG5 meter:
+
+    UPDATE cornell_grav."CG5Measurements" AS cg5 
+    SET cg5_timestamp = to_timestamp(cg5.date ||' '|| cg5.time,'yyyy/mm/dd hh24:mi:ss EDT')
