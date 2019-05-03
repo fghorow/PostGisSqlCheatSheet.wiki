@@ -427,3 +427,5 @@ WHERE ST_Intersects(pt.geom, rt.rast)
 
     UPDATE cornell_grav."CG5Measurements" AS cg5 
     SET cg5_timestamp = to_timestamp(cg5.date ||' '|| cg5.time,'yyyy/mm/dd hh24:mi:ss EDT')
+
+26. Here's a good place to find out that some of my idioms above are not good ideas: <https://wiki.postgresql.org/wiki/Don%27t_Do_This>.
